@@ -1,0 +1,1 @@
+{"config": {"step": {"user": {"title": "Set up Raumheizung", "description": "After submitting, a \"Heizung\" entry appears in the sidebar. Add your rooms there."}}, "abort": {"single_instance_allowed": "Raumheizung is already set up."}}}

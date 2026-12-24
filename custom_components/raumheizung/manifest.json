@@ -1,0 +1,14 @@
+{
+  "domain": "raumheizung",
+  "name": "Raumheizung",
+  "after_dependencies": ["calendar", "history", "notify", "person", "recorder"],
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
+  "documentation": "https://www.home-assistant.io/integrations/",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.3.0"
+}

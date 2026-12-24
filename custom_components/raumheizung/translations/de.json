@@ -1,0 +1,1 @@
+{"config": {"step": {"user": {"title": "Raumheizung einrichten", "description": "Nach dem Absenden erscheint links im Menü der Eintrag „Heizung“. Dort legst du deine Räume an."}}, "abort": {"single_instance_allowed": "Raumheizung ist schon eingerichtet."}}}
