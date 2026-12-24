@@ -22,17 +22,17 @@ Den Ordner `custom_components/raumheizung` in den Ordner `custom_components` dei
 ### Einrichten
 
 1. Einstellungen, Geräte & Dienste, Integration hinzufügen, „Raumheizung“ auswählen.
-2. Links im Menü erscheint „Heizung“. Zuerst über das Zahnrad Außenfühler und Personen wählen, dann mit „Raum“ deine Bereiche aus Home Assistant übernehmen.
+2. Links im Menü erscheint „Raumheizung“. Zuerst über das Zahnrad Außenfühler und Personen wählen, dann mit „Raum“ deine Bereiche aus Home Assistant übernehmen.
 
 Gefunden wird, was in Home Assistant einem Bereich zugeordnet ist. Schaltaktoren werden nicht automatisch übernommen,
 weil nicht erkennbar ist, ob daran eine Heizung hängt. Sie lassen sich beim Raum von Hand hinzufügen.
 
 ## Karten fürs Dashboard
 
-Im Dashboard auf „Bearbeiten“, „Karte hinzufügen“, oben „Nach Karte“ wählen und nach „Heizung“ suchen:
+Im Dashboard auf „Bearbeiten“, „Karte hinzufügen“, oben „Nach Karte“ wählen und nach „Raumheizung“ suchen:
 
-- **Heizung** (`custom:raumheizung-card`): alle Räume und die Betriebsart. Neue Räume erscheinen von selbst, einzelne lassen sich ausblenden.
-- **Heizung Raum** (`custom:raumheizung-room-card`): ein einzelner Raum.
+- **Raumheizung** (`custom:raumheizung-card`): alle Räume und die Betriebsart. Neue Räume erscheinen von selbst, einzelne lassen sich ausblenden.
+- **Raumheizung Einzelraum** (`custom:raumheizung-room-card`): ein einzelner Raum.
 
 Zusätzliche Dateien oder Ressourcen müssen nicht eingetragen werden.
 

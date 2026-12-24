@@ -1,7 +1,7 @@
 """Konstanten der Integration Raumheizung."""
 
 DOMAIN = "raumheizung"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 STORAGE_KEY = DOMAIN
 STORAGE_VERSION = 1
 PANEL_URL = "raumheizung"

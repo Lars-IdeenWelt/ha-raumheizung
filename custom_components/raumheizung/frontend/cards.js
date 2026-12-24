@@ -1,5 +1,5 @@
 /* Dashboard-Karten der Integration Raumheizung */
-import { MODES, esc, ico, deg1, bar, badge, contacts, watch, firstData, snapshot, go } from "./common.js?v=0.3.0";
+import { MODES, esc, ico, deg1, bar, badge, contacts, watch, firstData, snapshot, go } from "./common.js?v=0.3.1";
 
 const CSS = `
 :host{--n:#3b6fb6;--e:#1f8a70;--k:#e8833a;--w:#c8372d;--mut:var(--secondary-text-color,#666);--card:var(--card-background-color,#fff);--pri:var(--primary-color,#0288c4);display:block;height:100%}
@@ -109,13 +109,13 @@ class HeatingCard extends Base {
     const { rooms: all, global: g, outdoor } = this.data, hide = this.config.hide || [], rooms = all.filter((r) => !hide.includes(r.config.id));
     const open = rooms.reduce((n, r) => n + r.status.windows_open.length, 0), heat = rooms.filter((r) => r.status.heating).length;
     const facts = [outdoor == null ? "" : `Außen ${deg1(outdoor)}`, `${heat} von ${rooms.length} heizen`, open ? `${open} Fenster offen` : ""].filter(Boolean).join(", ");
-    return `<div class="row sp wrap" style="gap:4px 12px"><span class="name">${esc(this.config.title || "Heizung")}</span><span class="mut s">${facts}</span></div>
+    return `<div class="row sp wrap" style="gap:4px 12px"><span class="name">${esc(this.config.title || "Raumheizung")}</span><span class="mut s">${facts}</span></div>
     ${this.config.modes === false ? "" : `<div class="row wrap" style="gap:6px;margin-top:12px">${Object.entries(MODES).map(([k, m]) => `<button class="mode ${g.mode === k ? "sel" : ""}" aria-pressed="${g.mode === k}" data-a="mode" data-x="${k}">${ico(m[1], 18)}${m[0]}</button>`).join("")}</div>`}
     ${rooms.map((r) => {
       const s = r.status, b = badge(s), id = esc(r.config.id), warn = [...(s.mold ? ["Schimmelgefahr, bitte lüften"] : []), ...s.warnings];
       return `<div class="line"><div class="row sp"><button class="row" style="flex:1" data-a="open" data-r="${id}">${ico(r.config.icon, 24)}<span><span class="rn">${esc(r.config.name)}</span><span style="display:block"><b style="font-size:19px;font-weight:500">${deg1(s.temp)}</b>${s.humidity == null ? "" : `<span class="mut s"> ${Math.round(s.humidity)} %</span>`}</span></span></button>${this.stepper(r)}</div>
       <div class="row wrap" style="gap:6px;margin:8px 0"><span class="chip ${b[0]}">${ico(b[1], 15)}${esc(b[2])}</span>${s.doors_open.length && s.source !== "door" ? `<span class="chip">${ico("door-open", 15)}Tür offen</span>` : ""}${s.manual ? `<button class="chip" data-a="clear" data-r="${id}" aria-label="${esc(r.config.name)} zurück zum Zeitplan">${ico("hand-back-right", 15)}Von Hand${ico("close", 15)}</button>` : ""}${warn.map((w) => `<span class="chip warn">${ico("alert", 15)}${esc(w)}</span>`).join("")}</div>${bar(r)}</div>`;
-    }).join("") || `<p class="mut">Noch keine Räume. Unter „Heizung“ im Menü kannst du sie übernehmen.</p>`}`;
+    }).join("") || `<p class="mut">Noch keine Räume. Unter „Raumheizung“ im Menü kannst du sie übernehmen.</p>`}`;
   }
 }
 
@@ -125,7 +125,7 @@ class HeatingCardEditor extends HTMLElement {
   draw() {
     if (!this.rooms || !this.config) return;
     const hide = this.config.hide || [], line = (attr, text, on) => `<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" ${attr} ${on ? "checked" : ""} style="width:20px;height:20px">${text}</label>`;
-    this.innerHTML = `<label style="display:block;margin-bottom:12px">Titel<input id="title" value="${esc(this.config.title || "")}" placeholder="Heizung" style="display:block;box-sizing:border-box;width:100%;height:44px;margin-top:6px;padding:0 10px;font:inherit;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px"></label>${line('id="modes"', "Betriebsart anzeigen", this.config.modes !== false)}<div style="margin-top:10px;font-weight:500">Räume</div>${this.rooms.map((r) => line(`data-room="${esc(r.config.id)}"`, esc(r.config.name), !hide.includes(r.config.id))).join("")}`;
+    this.innerHTML = `<label style="display:block;margin-bottom:12px">Titel<input id="title" value="${esc(this.config.title || "")}" placeholder="Raumheizung" style="display:block;box-sizing:border-box;width:100%;height:44px;margin-top:6px;padding:0 10px;font:inherit;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px"></label>${line('id="modes"', "Betriebsart anzeigen", this.config.modes !== false)}<div style="margin-top:10px;font-weight:500">Räume</div>${this.rooms.map((r) => line(`data-room="${esc(r.config.id)}"`, esc(r.config.name), !hide.includes(r.config.id))).join("")}`;
     this.onchange = (e) => {
       e.stopPropagation();
       const c = { ...this.config }, title = this.querySelector("#title").value.trim(), off = [...this.querySelectorAll("[data-room]:not(:checked)")].map((x) => x.dataset.room);
@@ -146,6 +146,6 @@ define("raumheizung-card", HeatingCard);
 define("raumheizung-card-editor", HeatingCardEditor);
 window.customCards = window.customCards || [];
 for (const c of [
-  { type: "raumheizung-card", name: "Heizung", description: "Alle Räume mit Temperatur, Zeitplan und Betriebsart", preview: true },
-  { type: "raumheizung-room-card", name: "Heizung Raum", description: "Ein einzelner Raum mit Temperatur, Zeitplan und Kontakten", preview: true },
+  { type: "raumheizung-card", name: "Raumheizung", description: "Alle Räume mit Temperatur, Zeitplan und Betriebsart", preview: true },
+  { type: "raumheizung-room-card", name: "Raumheizung Einzelraum", description: "Ein einzelner Raum mit Temperatur, Zeitplan und Kontakten", preview: true },
 ]) if (!window.customCards.some((x) => x.type === c.type)) window.customCards.push(c);

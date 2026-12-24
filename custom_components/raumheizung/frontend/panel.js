@@ -1,5 +1,5 @@
 /* Oberfläche der Integration Raumheizung. Reines JavaScript, kein Build nötig. */
-import { LV, MODES, esc, ico, deg, deg1, hm, clone, iso, dmy, clock, uid, nowMin, same, plural, plan, spans, bar, badge, contacts, go } from "./common.js?v=0.3.0";
+import { LV, MODES, esc, ico, deg, deg1, hm, clone, iso, dmy, clock, uid, nowMin, same, plural, plan, spans, bar, badge, contacts, go } from "./common.js?v=0.3.1";
 const DAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const DAYLONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const ACT = { none: "nichts tun", eco: "auf Eco absenken", frost: "nur Frostschutz", off: "Heizungen ausschalten", temp: "auf feste Temperatur", lower: "absenken um" };
@@ -210,8 +210,8 @@ class RaumheizungPanel extends HTMLElement {
     if (!this.data) { this.root.innerHTML = `<main>${this.failed ? "Raumheizung ist nicht erreichbar. Bitte Seite neu laden." : "Lädt …"}</main>`; return; }
     const v = this.view, needs = ["room", "schedule", "setup"].includes(v.page);
     let html;
-    if (needs && v.page !== "setup" && !this.room()) html = this.head("Heizung", "home") + `<main>Diesen Raum gibt es nicht mehr.</main>`;
-    else if (v.page === "setup" && !this.draft()) html = this.head("Heizung", "home") + `<main>Diesen Raum gibt es nicht mehr.</main>`;
+    if (needs && v.page !== "setup" && !this.room()) html = this.head("Raumheizung", "home") + `<main>Diesen Raum gibt es nicht mehr.</main>`;
+    else if (v.page === "setup" && !this.draft()) html = this.head("Raumheizung", "home") + `<main>Diesen Raum gibt es nicht mehr.</main>`;
     else html = { home: () => this.home(), room: () => this.detail(), schedule: () => this.schedule(), setup: () => this.setup(), settings: () => this.settings() }[v.page]();
     const act = this.shadowRoot.activeElement, key = act?.dataset && JSON.stringify(act.dataset);
     this.root.className = this.slim ? "narrow" : "";
@@ -240,8 +240,8 @@ class RaumheizungPanel extends HTMLElement {
       <div class="mut s row sp" style="margin-top:12px"><span>${plural(r.config.heaters.length, "Heizung", "Heizungen")}</span><span>${contacts(r)}</span></div>
       ${s.mold ? `<div class="chip warn" style="margin-top:10px">${ico("water-alert", 16)}Schimmelgefahr, bitte lüften</div>` : ""}${s.warnings.map((w) => `<div class="chip warn" style="margin-top:10px">${ico("alert", 16)}${esc(w)}</div>`).join("")}</button>`;
     };
-    if (!rooms.length) return this.head("Heizung", null, right) + `<main><div class="card" style="text-align:center;padding:48px 20px">${ico("home-thermometer", 56)}<h2 style="margin-top:12px">Lege deinen ersten Raum an</h2><p class="mut">Räume, Heizungen, Fühler, Fenster und Türen werden aus Home Assistant übernommen. Einen Zeitplan bekommt jeder Raum gleich mit.</p>${this.admin ? `<button class="btn pri" data-a="newroom">${ico("plus", 18)}Raum anlegen</button>` : ""}</div></main>`;
-    return this.head("Heizung", null, right) + `<main><div class="card row wrap sp" style="gap:16px 36px;margin-bottom:18px"><div class="row wrap" style="gap:12px 36px">${outdoor == null ? "" : fact("Außen", deg1(outdoor))}${fact("Räume, die heizen", `${rooms.filter((r) => r.status.heating).length} von ${rooms.length}`)}${fact("Offene Fenster", open)}</div>
+    if (!rooms.length) return this.head("Raumheizung", null, right) + `<main><div class="card" style="text-align:center;padding:48px 20px">${ico("home-thermometer", 56)}<h2 style="margin-top:12px">Lege deinen ersten Raum an</h2><p class="mut">Räume, Heizungen, Fühler, Fenster und Türen werden aus Home Assistant übernommen. Einen Zeitplan bekommt jeder Raum gleich mit.</p>${this.admin ? `<button class="btn pri" data-a="newroom">${ico("plus", 18)}Raum anlegen</button>` : ""}</div></main>`;
+    return this.head("Raumheizung", null, right) + `<main><div class="card row wrap sp" style="gap:16px 36px;margin-bottom:18px"><div class="row wrap" style="gap:12px 36px">${outdoor == null ? "" : fact("Außen", deg1(outdoor))}${fact("Räume, die heizen", `${rooms.filter((r) => r.status.heating).length} von ${rooms.length}`)}${fact("Offene Fenster", open)}</div>
     <div class="row wrap">${Object.entries(MODES).map(([k, m]) => `<button class="btn ${g.mode === k ? "sel" : ""}" aria-pressed="${g.mode === k}" data-a="mode" data-x="${k}">${ico(m[1], 18)}${m[0]}</button>`).join("")}${this.admin ? `<button class="btn ${vacOn ? "sel" : ""}" data-a="vacation">${ico("beach", 18)}Urlaub${vacOn ? ` bis ${dmy(vac.end)}` : ""}</button>` : ""}</div></div>
     <div class="grid c3">${rooms.map(card).join("")}</div>
     <div class="row s mut wrap" style="margin-top:16px;gap:8px 18px">Heute: ${Object.entries(LV).map(([k, n]) => `<span class="row" style="gap:6px"><i class="${k}" style="width:14px;height:14px;border-radius:3px"></i>${n}</span>`).join("")}</div></main>`;
@@ -366,7 +366,7 @@ class RaumheizungPanel extends HTMLElement {
     return this.head("Einstellungen", "home", this.saveBar()) + `<main><div class="grid c3 top"><div class="card">${this.ents("Temperatur außen", "Fühler oder Wetterdienst, gilt für alle Räume", "outdoor_sensor", "home-thermometer", "Fühler", { d: ["sensor", "weather"], c: ["temperature"], one: 1 })}${this.ents("Personen", "Ist niemand davon zu Hause, senken Blöcke mit „Nur wenn jemand da ist“ auf Eco ab", "persons", "account", "Person", { d: PERSON })}</div>
     <div class="card"><h2>Temperaturen im ganzen Haus</h2><div class="grid" style="gap:12px">${this.num("Frostschutz", "frost_temp")}${this.num("Betriebsart Abwesend", "away_temp")}</div></div>
     <div class="card"><h2>Nachrichten</h2>${this.pickOne("Fenster- und Türmeldungen gehen an", "notify", notify)}</div>
-    <div class="card"><h2>Karte fürs Dashboard</h2><p class="mut" style="margin:0">In deinem Dashboard auf Bearbeiten, dann „Karte hinzufügen“, oben „Nach Karte“ wählen und nach „Heizung“ suchen. Es gibt eine Karte mit allen Räumen und eine für einen einzelnen Raum.</p></div>
+    <div class="card"><h2>Karte fürs Dashboard</h2><p class="mut" style="margin:0">In deinem Dashboard auf Bearbeiten, dann „Karte hinzufügen“, oben „Nach Karte“ wählen und nach „Raumheizung“ suchen. Es gibt eine Karte mit allen Räumen und eine für einen einzelnen Raum.</p></div>
     <div class="card" style="border-style:dashed"><div class="row sp"><h2 style="margin:0">Kessel oder Wärmepumpe</h2><span class="chip">Kommt bald</span></div><p class="mut" style="margin-bottom:0">Schaltet den Wärmeerzeuger ein, sobald ein Raum Wärme braucht. Für eigene Automationen gibt es dafür schon jetzt den Sensor „Raumheizung Wärmebedarf“.</p></div></div></main>`;
   }
 

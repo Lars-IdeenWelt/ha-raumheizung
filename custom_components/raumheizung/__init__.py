@@ -50,7 +50,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             hass,
             frontend_url_path=PANEL_URL,
             webcomponent_name="raumheizung-panel",
-            sidebar_title="Heizung",
+            sidebar_title="Raumheizung",
             sidebar_icon="mdi:home-thermometer",
             module_url=f"{STATIC_URL}/panel.js?v={VERSION}",
         )
