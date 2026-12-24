@@ -5,9 +5,10 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
-  "documentation": "https://www.home-assistant.io/integrations/",
+  "documentation": "https://github.com/Lars-IdeenWelt/ha-raumheizung",
   "integration_type": "hub",
   "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Lars-IdeenWelt/ha-raumheizung/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "0.3.0"
