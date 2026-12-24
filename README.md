@@ -6,11 +6,23 @@ Regelt beliebig viele Heizungen pro Raum mit Zeitplan, Fenster- und Türkontakte
 
 ## Installieren
 
-1. Den Ordner `custom_components/raumheizung` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration kopieren
-   (dort, wo `configuration.yaml` liegt; `custom_components` bei Bedarf anlegen).
-2. Home Assistant neu starten.
-3. Einstellungen, Geräte & Dienste, Integration hinzufügen, „Raumheizung“ auswählen.
-4. Links im Menü erscheint „Heizung“. Zuerst über das Zahnrad Außenfühler und Personen wählen, dann mit „Raum“ deine Bereiche aus Home Assistant übernehmen.
+### Mit HACS (empfohlen)
+
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Lars-IdeenWelt&repository=ha-raumheizung&category=integration)
+
+1. In Home Assistant HACS öffnen, oben rechts auf die drei Punkte, „Benutzerdefinierte Repositories“.
+2. `https://github.com/Lars-IdeenWelt/ha-raumheizung` eintragen, Typ „Integration“, hinzufügen.
+3. „Raumheizung“ suchen, herunterladen und Home Assistant neu starten.
+
+### Ohne HACS
+
+Den Ordner `custom_components/raumheizung` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration kopieren
+(dort, wo `configuration.yaml` liegt; `custom_components` bei Bedarf anlegen) und Home Assistant neu starten.
+
+### Einrichten
+
+1. Einstellungen, Geräte & Dienste, Integration hinzufügen, „Raumheizung“ auswählen.
+2. Links im Menü erscheint „Heizung“. Zuerst über das Zahnrad Außenfühler und Personen wählen, dann mit „Raum“ deine Bereiche aus Home Assistant übernehmen.
 
 Gefunden wird, was in Home Assistant einem Bereich zugeordnet ist. Schaltaktoren werden nicht automatisch übernommen,
 weil nicht erkennbar ist, ob daran eine Heizung hängt. Sie lassen sich beim Raum von Hand hinzufügen.
@@ -26,7 +38,8 @@ Zusätzliche Dateien oder Ressourcen müssen nicht eingetragen werden.
 
 ## Aktualisieren
 
-Ordner `raumheizung` ersetzen, Home Assistant neu starten, Browser neu laden. Räume und Zeitpläne bleiben erhalten.
+Mit HACS wird ein Update in Home Assistant angezeigt. Ohne HACS den Ordner `raumheizung` ersetzen.
+Danach Home Assistant neu starten und den Browser neu laden. Räume und Zeitpläne bleiben erhalten.
 
 Entwickelt und getestet mit Home Assistant 2026.10. Rechnet in °C.
 

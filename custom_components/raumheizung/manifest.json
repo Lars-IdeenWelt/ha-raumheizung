@@ -2,7 +2,7 @@
   "domain": "raumheizung",
   "name": "Raumheizung",
   "after_dependencies": ["calendar", "history", "notify", "person", "recorder"],
-  "codeowners": [],
+  "codeowners": ["@Lars-IdeenWelt"],
   "config_flow": true,
   "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
   "documentation": "https://github.com/Lars-IdeenWelt/ha-raumheizung",
